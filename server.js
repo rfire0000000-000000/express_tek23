@@ -19,6 +19,23 @@ app.get("/message", (req, res) => {
   res.send("Hello from my custom route");
 });
 
+app.get("/hello/:name", (req, res) => {
+  res.send(`Hello, ${req.params.name}!`);
+});
+
+app.get("/search", (req, res) => {
+  res.send(`You searched -> : ${req.query.q}`);
+});
+
+app.get("/filter", (req, res) => {
+  res.send(`Category: ${req.query.category} Sort: ${req.query.sort}`);
+});
+
+app.get("/products/:id", (req, res) => {
+  console.log(req.params);
+  res.send(`You are looking for the product with id: ${req.params.id}`);
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
